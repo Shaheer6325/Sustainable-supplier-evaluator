@@ -1,0 +1,6 @@
+metric_id,metric_name,annual_unit,per_unit_unit,lower_is_better,is_scored,sort_order
+M1,Carbon,tonnes CO2e,kgCO2e per unit,TRUE,TRUE,1
+M2,Water,litres,litres per unit,TRUE,TRUE,2
+M3,Waste,kg,kg per unit,TRUE,TRUE,3
+M4,Price,USD per unit,USD per unit,TRUE,TRUE,4
+M5,Distance,km,km,TRUE,FALSE,5

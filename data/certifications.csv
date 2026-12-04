@@ -1,0 +1,7 @@
+certification_id,certification,what_it_verifies,level,third_party_audited,covers_social_criteria
+CERT-01,GOTS,"Minimum 70% certified organic natural fibre, plus environmental and social criteria across processing. Recycled synthetics permitted only within the remaining balance, capped at 30%.",Product and supply chain,Yes,Yes
+CERT-02,Fair Trade,"Labour and social standards, including the Fairtrade Textile Standard.",Product and producer,Yes,Yes
+CERT-03,B Corp,"Whole-company performance across governance, workers, community, environment and customers.","Company, not product",Yes,Yes
+CERT-04,GRS,Recycled content and its chain of custody through the supply chain.,Product and supply chain,Yes,Partial
+CERT-05,OEKO-TEX,"Testing of the finished textile for over 1,000 harmful substances. Contains no social criteria.",Product only,Yes,No
+CERT-06,None,No independent verification of any claim.,Not applicable,No,No

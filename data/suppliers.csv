@@ -1,0 +1,6 @@
+supplier_id,supplier_name,material_type,certification_id,eco_friendly_claim_self_declared,distance_km,annual_units_supplied,data_basis
+SUP-001,EcoLocal EU,Recycled Polyester,CERT-01,Yes,500,60000,Illustrative
+SUP-002,CheapAsia Fabrics,Organic Cotton,CERT-06,No,8000,120000,Illustrative
+SUP-003,GreenHemp Supply,Hemp,CERT-02,Yes,2000,40000,Illustrative
+SUP-004,VeganLeather Inc,Vegan Leather,CERT-03,Yes,1000,50000,Illustrative
+SUP-005,BambooGlobal,Bamboo Fabric,CERT-05,No,6000,100000,Illustrative
