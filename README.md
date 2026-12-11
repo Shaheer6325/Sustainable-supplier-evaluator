@@ -156,7 +156,7 @@ These are inherent to the method and are stated on the dashboard and in the Shee
 |---|---|
 | Google Forms | Supplier data collection |
 | Google Sheets | Data pipeline, scoring model, comparison chart |
-| Power BI | Interactive dashboard (in development) |
+| Power BI | Interactive dashboard: data model, DAX measures, what-if weighting |
 | Python | Dataset assessment and reconciliation testing |
 | Kaggle | Source of the dataset that was assessed and then excluded |
 
@@ -164,20 +164,44 @@ These are inherent to the method and are stated on the dashboard and in the Shee
 
 ## Power BI dashboard
 
-**Status: in development.**
+An interactive version of the comparison, built from the CSV files in `/data`.
 
-An interactive Power BI dashboard is being built from the CSV files in `/data`, which are structured as a star schema with a disconnected weights table for a what-if parameter on the environmental and cost weighting.
+![Power BI dashboard showing composite scores by supplier, the environmental and cost components, the carbon, water and waste breakdown, and certifications held](dashboard.png)
 
-The link will be added here once the dashboard is complete and published.
+### What it shows
 
-*(dashboard link to be added)*
+- Composite score by supplier, ranked
+- The environmental and cost scores behind each composite
+- The carbon, water and waste scores behind the environmental component
+- Certifications held and what each one covers, displayed without scores
+- A control for the environmental weighting, so the effect of the 67/33 judgement can be seen rather than taken on trust
+
+### How it is built
+
+Five tables in a star schema. `supplier_metrics` is the fact table, with `suppliers`, `metrics` and `certifications` as dimensions joined on single-direction one-to-many relationships. `weights` is deliberately left disconnected, which is what allows it to drive a what-if control without filtering the suppliers.
+
+The scores are DAX measures rather than stored columns, so they recalculate against whichever suppliers are in view. That is what makes the peer-relative method behave correctly: change the comparison set and the scale rebuilds itself, exactly as the Sheet does. Measures return blank rather than zero where a figure is missing, and blank at subtotal level, because a total of five scores out of ten is not a meaningful number.
+
+### How it was verified
+
+The dashboard and the Google Sheet were built separately, months apart, in different tools. They were then reconciled against each other:
+
+| Environmental weighting | Result |
+|---|---|
+| 67% | Identical to the Sheet to two decimal places on all five suppliers |
+| 50% | Environmental and cost scores unchanged, composite scores recalculated correctly |
+
+The second test matters more than the first. Matching at one weighting shows the numbers line up. Matching after changing the weighting shows the weighting mechanism itself is doing what it claims to.
+
+### Opening it
+
+`Supplier_Evaluator.pbix` in this repository opens in Power BI Desktop, which is free.
 
 ---
 
 ## Future development
 
 - Convert distance into transport emissions using shipment weight and the UK Government GHG Conversion Factors published by DESNZ, which are free to use under the Open Government Licence and updated annually.
-- Complete and publish the Power BI dashboard, with the weights as an interactive what-if parameter.
 - Replace the illustrative supplier set with data carrying realistic trade-offs between metrics, rather than the near-perfect correlation the current examples have.
 - Add number validation to the form fields so non-numeric entries are prevented at source rather than flagged downstream.
 
@@ -196,6 +220,8 @@ The link will be added here once the dashboard is complete and published.
 | `data/supplier_metrics.csv` | Supplier by metric values, annual and per unit |
 | `data/weights.csv` | Weight options for the Power BI what-if parameter |
 | `data/DATA_DICTIONARY.md` | Full schema, relationships, derivation rules and expected output |
+| `Supplier_Evaluator.pbix` | The Power BI dashboard, openable in Power BI Desktop |
+| `dashboard.png` | Screenshot of the dashboard |
 
 Earlier versions of this project remain visible in the commit history.
 
